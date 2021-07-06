@@ -4,13 +4,12 @@ Zur Umsetzung unseres kleinen OSM-Projekts werden wir auf einige bestehende Pake
 ## OsmSharp
 
 Mit OsmSharp kann man direkt mit OSM-Daten in.NET arbeiten. Weitere Informationen findet man Sie unter:
-[OsmSharp](https://github.com/OsmSharp/core
+[OsmSharp](https://github.com/OsmSharp/core)
 
 ## OsmApiClient
 
 OsmApiClient ermöglicht  die Nutzung von OSM API. Weitere Informationen findet man Sie unter: 
 [OsmApiClient](https://github.com/blackboxlogic/OsmApiClient)
-...
 
 ## GMap.Net
 
