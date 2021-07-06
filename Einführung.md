@@ -1,1 +1,26 @@
-... To Do
+# OSM-Analysis
+
+## OSM - Was ist das ?
+
+OSM, eine Abkürzung für _**O**pen**S**treet**M**ap_, ist ein im Jahre 2004 gegründetes Projekt, welches das Ziel hat eine lizenzfrei verfügbare Weltkarte zu erschaffen [1]. Die zugrundeliegende Geodatenbank wird von Projektmitgliedern stetig ergänzt und aktualisiert und steht jedem Nutzer sowohl in Form von gerenderten Karten als auch in Form der Rohdaten frei zur Verfügung.
+
+## OSM - Was haben wir damit vor ? 
+
+Ziel unseres Projektes ist die Analyse von Straßendaten aus der OSM-Datenbank. Ausgangspunkt hierfür ist eine Filterung des Datensatzes innerhalb von C# mit dem Ziel, lediglich die Knoten (_nodes_) und Verbindungslinien (_ways_) zu extrahieren. Hierbei wird eine Abgrenzung der Daten nach Städten angestrebt. Darauf aufbauend sollen die Daten dazu genutzt werden, um die Länge des kompletten Straßennetzes innerhalb einer Stadt (als Beispiel dient die Stadt Freiberg/Sa) zu ermitteln.  
+Sofern die verfügbaren Daten dies hergeben, soll eine Unterscheidung der _ways_ in Bezug auf die Befahrkeit bzw. Begehbarkeit stattfinden.  
+Darüber hinaus planen wir eine grafische Darstellung des analysierten Straßennetzes unter Verwendung verfügbarere Renderer.
+
+## Und wozu das Ganze ?
+
+Aus reinem Interesse an dem Ergebnis.   
+Könnte man in einer Kleinstadt wie Freiberg einen Straßen-Marathon laufen ohne eine Straße doppelt laufen zu müssen?   
+Wie viele Kilometer Straße wurden in Freiberg pro Einwohner erbaut?   
+Wie groß ist der Anteil der für Radfahrer geeigneten Wege in unserer Studentenstadt?  
+Wir wissen es nicht aber mit unserem kleinen Beitrag zur OSM-Analyse können wir den Antworten auf diese Fragen näher kommen.  
+Ganz nebenbei hilft uns dieses Projekt dabei, die Grundideen der Softwareentwicklung im Team praktisch zu testen und gleichzeitig unseren Wissenshorizont bezüglich dem Aufbau und der Verarbeitung von Geodaten zu erweitern.
+
+
+
+***
+### Quellen:   
+[1] - FAQ: Was ist OpenStreetMap?, Abgerufen 06. Juli 2021 von https://www.openstreetmap.de/faq.html#was_ist_osm
