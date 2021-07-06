@@ -1,1 +1,14 @@
-... To Do
+
+Zur Umsetzung unseres kleinen OSM-Projekts werden wir auf einige bestehende Pakete zurückgreifen. Desweiteren wollen wir hier einen kurzen Überblick über bereits verfügbare Schnittstellen der OSM-Datenbank zu C# zu geben. Von uns verwendete NuGets oder Codeschnippsel werden wir als solche kenntlich machen.
+
+## OSMSharp
+
+...
+
+## OsmApiClient
+
+...
+
+## GMap.Net
+
+[GMap.Net](https://github.com/judero01col/GMap.NET) ist ein Paket zur Erstellung von Karten im .Net-Framework. Es unterstützt mehrere Kartenformate, darunter neben Google auch die hier behandelten OSM-Karten. 
