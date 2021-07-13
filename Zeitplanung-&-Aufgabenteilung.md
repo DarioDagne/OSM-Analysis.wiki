@@ -17,3 +17,10 @@ Die in der [Einführung](https://github.com/DarioDagne/OSM-Analysis/wiki/Einf%C3
 **Stufe 4 (weiterführende Ideen, welche momentan nicht umgesetzt werden):**
 * Berechnung der Fläche einer Stadt (klare Abgrenzung notwendig)
 * Berechnung anderer _ways_ (Stromnetze, Flüsse etc. )
+
+## Aufgabenteilung
+
+| Dario D.                                                                  | Dario J.                       |
+|---------------------------------------------------------------------------|--------------------------------|
+| Mathematische Umsetzung (Berechnung der Straßennetzlänge aus Knotenliste) | Datenfilterung, Datengewinnung |
+|                                                                           |                                |
