@@ -4,6 +4,11 @@
 
 OSM, eine Abkürzung für _**O**pen**S**treet**M**ap_, ist ein im Jahre 2004 gegründetes Projekt, welches das Ziel hat eine lizenzfrei verfügbare Weltkarte zu erschaffen [1]. Die zugrundeliegende Geodatenbank wird von Projektmitgliedern stetig ergänzt und aktualisiert und steht jedem Nutzer sowohl in Form von gerenderten Karten als auch in Form der Rohdaten frei zur Verfügung.
 
+### Elemente einer OSM-Datei
+
+Elemente wie Straßen, Häuser, Oberleitungen, Flüsse usw. werden in OSM aus den einfachen Grundelementen _node_ (Punkt), _way_ (Linie) , _area_ (Fläche) sowie _Relationen_ zwischen diesen Elementen aufgebaut [2].  
+Diese Elemente besitzen Attribute bestehend aus einem _key_ (Schlüssel) und einem _value_ (Wert).
+
 ## OSM - Was haben wir damit vor ? 
 
 Ziel unseres Projektes ist die Analyse von Straßendaten aus der OSM-Datenbank. Ausgangspunkt hierfür ist eine Filterung des Datensatzes innerhalb von C# mit dem Ziel, lediglich die Knoten (_nodes_) und Verbindungslinien (_ways_) zu extrahieren. Hierbei wird eine Abgrenzung der Daten nach Städten angestrebt. Darauf aufbauend sollen die Daten dazu genutzt werden, um die Länge des kompletten Straßennetzes innerhalb einer Stadt (als Beispiel dient die Stadt Freiberg/Sa) zu ermitteln.  
@@ -28,3 +33,4 @@ Ganz nebenbei hilft uns dieses Projekt dabei, die Grundideen der Softwareentwick
 ***
 ### Quellen:   
 [1] - FAQ: Was ist OpenStreetMap?, Abgerufen 06. Juli 2021 von https://www.openstreetmap.de/faq.html#was_ist_osm
+[2] - DE:Elemente, Abgerufen 13. Juli 2021 von https://wiki.openstreetmap.org/wiki/DE:Elemente
