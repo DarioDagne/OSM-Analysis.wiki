@@ -10,6 +10,10 @@ Ziel unseres Projektes ist die Analyse von Straßendaten aus der OSM-Datenbank. 
 Sofern die verfügbaren Daten dies hergeben, soll eine Unterscheidung der _ways_ in Bezug auf die Befahrkeit bzw. Begehbarkeit stattfinden.  
 Darüber hinaus planen wir eine grafische Darstellung des analysierten Straßennetzes unter Verwendung verfügbarere Renderer.
 
+## Wie soll dies umgesetzt werden?
+
+Zum Arbeiten mit OSM-Daten ist ein Verständnis für deren Grundlagen notwendig. Hier besteht die erste Aufgabe darin, den Aufbau von OSM-Dateien zu verstehen und zu dokumentieren. Danach werden die einzelnen Funktionalitäten gemäß des [Stufenplans](https://github.com/DarioDagne/OSM-Analysis/wiki/Zeitplanung-&-Aufgabenteilung) umgesetzt.
+
 ## Und wozu das Ganze ?
 
 Aus reinem Interesse an dem Ergebnis.   
