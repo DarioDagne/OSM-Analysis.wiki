@@ -57,7 +57,7 @@ laenge = sqrt(dx * dx + dy * dy)
 
 ### Entfernungsmessung mittels Satz des Pythagoras und variabler Länge
 
-Die erste Methode ist aufgrund der festen Werte für den Abstand zweier Längengrade sehr unflexibel und somit wenig brauchbar für eine allgemeingültige Implementierung. Dieser Fehler kann aber durch die Definition des Abstandes über eine trigonometrische Interpolation zwischen dem Äquatorabstand (111.319 km) und dem Abstand der Längenkreise an den Polen (0km) ausgeglichen werden. Somit kann der Pseudocode aus dem vorherigen Beispiel erweitert werden zu:
+Die erste Methode ist aufgrund der festen Werte für den Abstand zweier Längengrade sehr unflexibel und somit wenig brauchbar für eine allgemeingültige Implementierung. Dieser Fehler kann aber durch die Definition des Abstandes über eine trigonometrische Interpolation zwischen dem Äquatorabstand (111.319 km) und dem Abstand der Längenkreise an den Polen (0km) ausgeglichen werden [4]. Somit kann der Pseudocode aus dem vorherigen Beispiel erweitert werden zu:
 
 ```
 // Koordinaten (lat1,lon1) und (lat2,lon2) in km
@@ -70,4 +70,25 @@ laenge = sqrt(dx * dx + dy * dy)
 ```
 
 Dieser Ansatz versagt nachwievor bei großen Entfernungen, hat aber eine höhere Genauigkeit und übernimmt die Berechnung der zuvor konstanten Längenkreis-Abstände.
+
+### Entfernungsmessung mittels Kugelkoordinaten
+
+Die beiden zuvor vorgestellten Ansätze gehen beide von einem rechtwinkligen Gitternetz aus. Diese Annahme ist auf einem größeren maßstab (z.B. einer Europakarte) jedoch nicht mehr haltbar, wie aus Abb. 3 hervorgeht.
+
+![Nicht-Rechtwinkliges Gitternetz (Europakarte)](https://www.kompf.de/gps/images/europe.png)  
+**Abb. 3: Fehlende Rechtwinkligkeit des Gitternetzes am Beispiel einer Europakarte [4]**
+
+Um hier brauchbare Ergebnisse zu erhalten, muss die sphärische Trigonometrie bemüht werden. Der Abstand zweier Punkte auf der Erdkugel ist jetzt durch einen sogenannten _Großkreisbogen_ definiert. Dieser bildet mit dem Nordpol ein Kugeldreieck, von welchem zwei Seiten und ein Winkel bekannt sind. 
+
+![Berechnung der Entfernung zweier Punkte mittels Kugelkoordinaten](https://www.kompf.de/gps/images/sphere2.png)  
+**Abb. 3: Berechnung des Abstandes zweier Punkte mittels Kugelkoordinaten [4]**
+
+Die Seiten ergeben sich aus dem Abstand der Punkte P1 und P2 vom Nordpol, also aus deren Breitengraden. Der eingeschlossene Winkel lässt sich aus der Differenz der beiden Längengrade bestimmen. Unter Verwendung des Seitenkosinussatzes leitet _Kompf_ daraus die folgende Berechnung der Strecke _g_ (kürzester Abstand zwischen den Punkten P1 und P2) her:  
+
+```
+laenge = 6378.388 * acos(sin(lat1) * sin(lat2) + cos(lat1) * cos(lat2) * cos(lon2 - lon1))
+``` 
+
+Dabei steht der konstante Wert 6378.388 für den Erdradius in km.
+ 
 
