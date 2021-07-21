@@ -4,6 +4,7 @@ Dieses Wiki dient der Kurzdokumentation des Entwicklungsprozesses und bietet neb
 
 * [Einführung](https://github.com/DarioDagne/OSM-Analysis/wiki/Einf%C3%BChrung)
 * [Bestehende Implementierungen](https://github.com/DarioDagne/OSM-Analysis/wiki/Bestehende-Implementierungen)
+* [Berechnung der Straßenlänge](https://github.com/DarioDagne/OSM-Analysis/wiki/Berechnung-der-Stra%C3%9Fenl%C3%A4nge-aus-geographischen-Koordinaten)
 * [Beispiele](https://github.com/DarioDagne/OSM-Analysis/wiki/Beispiele)
 * [Zeitplanung-&-Aufgabenteilung](https://github.com/DarioDagne/OSM-Analysis/wiki/Zeitplanung-&-Aufgabenteilung)
 
