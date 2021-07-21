@@ -34,3 +34,4 @@ Ganz nebenbei hilft uns dieses Projekt dabei, die Grundideen der Softwareentwick
 ### Quellen:   
 [1] - FAQ: Was ist OpenStreetMap?, Abgerufen 06. Juli 2021 von https://www.openstreetmap.de/faq.html#was_ist_osm  
 [2] - DE:Elemente, Abgerufen 13. Juli 2021 von https://wiki.openstreetmap.org/wiki/DE:Elemente
+[3] - Geographische Koordinaten, Abgerufen 21. Juli 2021 von https://de.wikipedia.org/wiki/Geographische_Koordinaten
