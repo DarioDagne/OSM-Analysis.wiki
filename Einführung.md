@@ -36,4 +36,6 @@ Ganz nebenbei hilft uns dieses Projekt dabei, die Grundideen der Softwareentwick
 [2] - DE:Elemente, Abgerufen 13. Juli 2021 von https://wiki.openstreetmap.org/wiki/DE:Elemente  
 [3] - Geographische Koordinaten, Abgerufen 21. Juli 2021 von https://de.wikipedia.org/wiki/Geographische_Koordinaten  
 [4] - Martin Kompf - Entfernungsberechnung, Abgerufen 21. Juli 2021 von https://www.kompf.de/gps/distcalc.html  
-[5] - Node, Abgerufen 21. Juli 2021 von https://wiki.openstreetmap.org/wiki/Node
+[5] - Node, Abgerufen 21. Juli 2021 von https://wiki.openstreetmap.org/wiki/Node  
+[6] - Geographische Breite - Abgerufen 21. Juli 2021 von https://de.wikipedia.org/wiki/Geographische_Breite  
+[7] - Geographische Länge - Abgerufen 21. Juli 2021 von https://de.wikipedia.org/wiki/Geographische_L%C3%A4nge
