@@ -140,5 +140,13 @@ Dabei wurden für die Knoten **Node_TUBAF**, **Node_TUCH**, **Node_Metallkunde**
 | Node_Lampadiusbau | Lampadiusbau (Universitätsgebäude TUBAF)     | 50.9247312 | 13.3302340 |
 | Node_Oxford       | Universität Oxford                           | 51.7589021 | -1.2536706 |
 
-Aus diesen Knoten wurden 3 Teststrecken zusammengesetzt und die Abstände zwischen jeweils 2 Knoten ermittelt. Zum Vergleich wurde jeweils auch die Strecke via Google Maps ausgemessen. Daraus ergeben sich
+Aus diesen Knoten wurden 3 Teststrecken zusammengesetzt und die Abstände zwischen jeweils 2 Knoten ermittelt. Zum Vergleich wurde jeweils auch die Strecke via Google Maps ausgemessen. Daraus ergeben sich die nachfolgenden Strecken (siehe Tabelle 4).
+
+**Tabelle 4: Ergebnisse der Teststreckenberechnung**  
+
+| Streckenname      | Knoten 1         | Knoten 2          | Länge Google Maps | Länge Methode 1 | Länge Methode 2  | Länge Methode 3 |
+|-------------------|------------------|-------------------|-------------------|-----------------|------------------|-----------------|
+| Entfernung_kurz   | Node_Metallkunde | Node_Lampadiusbau | 0,109 km          | 0,110 km        | 0,108 km         | 0,109 km        |
+| Entfernung_mittel | Node_TUBAF       | Node_TUCH         | 30,260 km         | 30,787 km       | 30,207 km        | 30,295 km       |
+| Entfernung_lang   | Node_TUBAF       | Node_Oxford       | 1016,41 km        | 1047,682 km     | 1016,341 km      | 1017,585 km     |
 
