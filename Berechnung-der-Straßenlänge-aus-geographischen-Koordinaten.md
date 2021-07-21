@@ -91,4 +91,10 @@ laenge = 6378.388 * acos(sin(lat1) * sin(lat2) + cos(lat1) * cos(lat2) * cos(lon
 
 Dabei steht der konstante Wert 6378.388 für den Erdradius in km.
  
+## Implementierung und Wahl einer Berechnungsmethode
 
+Ziel unserer eigenen Implementierung ist eine individuelle Berechnung von Straßenlängen anhand der gegebenen Knoten-Koordinaten. Zwar existiert in _OSM_ ein _distance_-key, dieser kann allerdings aufgrund verzweigter Straßen nur sehr selten für unsere Anwendung eingesetzt werden. Die Nutzung einer _bounding box_ zur Eingrenzung des untersuchten Bereichs führt zudem zu dem Problem, dass Straßen, welche einzelne Städte verbinden aufgetrennt werden. Insbesondere Autobahnen und Bundesstraßen sollten nicht vollständig ins Straßennetz einer Stadt zählen, wenn sie diese durchqueren. 
+
+In der finalen Implementierung sollen Daten, welche durch OsmSharp und OsmApiClient geliefert werden (siehe parallele Arbeit von Herrn Jonaca) als Ausgangspunkt für diese Berechnungen dienen. Für erste Tests wird jedoch eine eigene _node_-Klasse erstellt, welche lediglich die Längen-und breitengrade eines Punktes sowie eine optionale Beschreibung beinhaltet.
+
+![UML-Diagramm Entfernungsmessung](http://www.plantuml.com/plantuml/png/ZL71IWCn4BtdA-QuIxi7FSPI2kfD-WkoJSRTG38fcOaWuhyxaQr5MS5JPkQzbtbvER2CHMgAniMH6IXxV3S3FBVYFbSIB1QK9C513IHc0nwvXBE4J0qfWIROxM12kGD6WVrUEN4K2pxNKyGLCDEVODlRFI2xNoksyAGUf7gyI7MIQVenwXVzlwWVovCVILwmKAM9JrZGpQtypk36GZikxUtIRjPbtV4gsSBnAkXRRa5p98TTGfcpjrzvzXPUS_3gfj5W6DOlDdDG5DDPtY1XKe3D0Sdhptq2)
