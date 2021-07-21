@@ -32,8 +32,42 @@ Hier wird zunächst eine eindeutige Knoten-ID vergeben, anschließend werden Die
 
 Anders als bei der algebraischen Berechnung vom Abstand zweier Punkte in katesischen Koordinaten muss bei Verwendung von geographischen Koordinaten eine gewisse Idealisierung getroffen werden. Je nach gewünschter Genauigkeit und verfügbarer Rechenkapazität gibt es hierfür verschiedene Modelle. Wir beschränken uns hierbei zunächst auf Modelle, welche von einer kugelförmigen Erdoberfläche ausgehen. Diese Annahme ist für kurze Distanzen allemal hinreichend, ignoriert aber den Fakt, dass die Erde eigentlich ein Rotationsellipsoid ist.  
 
-### Entfernungsmessung mittels Satz des Pythagoras
+### Entfernungsmessung mittels Satz des Pythagoras 
 
 Für kurze Distanzen in Äquatornähe verlaufen die Längen- und Breitengrade nahezu senkrecht (siehe Abb. 2).
 
-[[images/Bild_Entfernung_Pythagoras.png|Entfernungsmessung mittels Satz des Pythagoras]]
+![Berechnung von Längen mittels Pythagoras](https://github.com/DarioDagne/OSM-Analysis/blob/main/images/Bild_Entfernung_Pythagoras.PNG)  
+**Abb. 2: Einfache Berechnung von Entfernungen mittels Satz des Pythagoras**  
+
+Zur Nutzung dieser einfachen Berechnung wird von einem konstanten Abstand der Längen- und Breitengrade ausgegangen:
+
+* Abstand zweier Breitengrade (1° Unterschied): 111 km
+* Abstand zweier Längengrade (1° Unterschied): 71,5 km
+
+Laut [6] ist die Annahme eines konstanten Abstandes der Breitengrade voneiander dabei nahezu korrekt, diese schwanken lediglich durch die (hier ignorierte) Erdabplattung an den Polen, sodass der Abstand zwischen 2 Breitengraden am Äquator mit 110,574 km pro Grad etwas geringer ist als an den Polen (111,694 km pro Grad) [6].  
+Die Längengrade dagegen haben naturgemäß keinen konstanten Abstand. Am Äquator beträgt dieser ca. 111,319 km, dieser Abstand schrumpft jedoch bis zu den Polen, an welchen die Längengrade einander schneiden, hier beträgt der Abstand 0 km. Für Deutschland kann gemittelt von den oben angegebenen 71,5 km ausgegangen werden. Hier wird jedoch auch die Grenze dieser einfachen Methode deutlich. Bei größeren Distanzen ist die Implizierte Rechtwinklichkeit zwischen den Längen- und Breitengraden sowie der konstante Abstand der Längengrade schlichtweg nicht mehr gegeben, sodass die berechnete Strecke verfälscht wird. Außerdem setzt die Berechnung die Kentniss einer Abschätzung f+ür den Abstand zweier Längengrade im untersuchten Bereich voraus.  
+
+Soll die Entfernung zweier Punkte wie in Abb. 2 gezeigt berechnet werden, so liefert diese vereinfachte Methiode dafür den Ansatz
+```
+// Koordinaten (lat1,lon1) und (lat2,lon2) in km
+dx = 71.5 * (lon2 - lon1)
+dy = 111 * (lat2 - lat1) 
+laenge = sqrt(dx * dx + dy * dy)
+```  
+
+### Entfernungsmessung mittels Satz des Pythagoras und variabler Länge
+
+Die erste Methode ist aufgrund der festen Werte für den Abstand zweier Längengrade sehr unflexibel und somit wenig brauchbar für eine allgemeingültige Implementierung. Dieser Fehler kann aber durch die Definition des Abstandes über eine trigonometrische Interpolation zwischen dem Äquatorabstand (111.319 km) und dem Abstand der Längenkreise an den Polen (0km) ausgeglichen werden. Somit kann der Pseudocode aus dem vorherigen Beispiel erweitert werden zu:
+
+```
+// Koordinaten (lat1,lon1) und (lat2,lon2) in km
+// Abstaende zwischen Längen- und Breitengraden:
+d_lat = 111
+d_lon = cos(lat2-lat1)
+dx = d_lon * (lon2 - lon1)
+dy = d_lat * (lat2 - lat1) 
+laenge = sqrt(dx * dx + dy * dy)
+```
+
+Dieser Ansatz versagt nachwievor bei großen Entfernungen, hat aber eine höhere Genauigkeit und übernimmt die Berechnung der zuvor konstanten Längenkreis-Abstände.
+
