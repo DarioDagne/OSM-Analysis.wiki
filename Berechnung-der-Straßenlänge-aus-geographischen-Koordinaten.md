@@ -98,3 +98,13 @@ Ziel unserer eigenen Implementierung ist eine individuelle Berechnung von Straß
 In der finalen Implementierung sollen Daten, welche durch OsmSharp und OsmApiClient geliefert werden (siehe parallele Arbeit von Herrn Jonaca) als Ausgangspunkt für diese Berechnungen dienen. Für erste Tests wird jedoch eine eigene _node_-Klasse erstellt, welche lediglich die Längen-und breitengrade eines Punktes sowie eine optionale Beschreibung beinhaltet.
 
 ![UML-Diagramm Entfernungsmessung](http://www.plantuml.com/plantuml/png/ZL71IWCn4BtdA-QuIxi7FSPI2kfD-WkoJSRTG38fcOaWuhyxaQr5MS5JPkQzbtbvER2CHMgAniMH6IXxV3S3FBVYFbSIB1QK9C513IHc0nwvXBE4J0qfWIROxM12kGD6WVrUEN4K2pxNKyGLCDEVODlRFI2xNoksyAGUf7gyI7MIQVenwXVzlwWVovCVILwmKAM9JrZGpQtypk36GZikxUtIRjPbtV4gsSBnAkXRRa5p98TTGfcpjrzvzXPUS_3gfj5W6DOlDdDG5DDPtY1XKe3D0Sdhptq2)
+
+In der _distance_-Prozedur wird je nach gewählter Methode (Legende siehe Tabelle 2) die Entfernung zwischen den beiden angegebenen Knoten ermittelt und über eine Konsolenausgabe zurückgegeben.
+
+**Tabelle 2: Berechnungsmodelle und zugehörige IDs**
+
+| method-ID | Berechnungsmodell                                                    |
+|-----------|----------------------------------------------------------------------|
+| 1         | Einfache Berechnung mittels Satz des Pythagoras                      |
+| 2         | Erweitertes Berechnungsmodell mit variablem Abstand der Längengrade  |
+| 3         | Berechnung mittels Kugelkoordinaten                                  |
