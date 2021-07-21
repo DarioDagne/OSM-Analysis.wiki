@@ -28,3 +28,12 @@ Hier wird zunächst eine eindeutige Knoten-ID vergeben, anschließend werden Die
 | lon  | Dezimalzahl -18.0000000 <= lon <= 180.0000000 mit 7 Nachkommastellen | Längengrade in Dezimalschreibweise Konvention: positive Koordinaten = Osten, negative Koordinaten  = Westen |
 | tags | Zeichenketten                                                        | Set von Schlüssel-Werte-Paaren für zusätzliche Angaben                                                      |
  
+## Berechnung von Entfernungen zweier Punkte in geographischen Koordinaten
+
+Anders als bei der algebraischen Berechnung vom Abstand zweier Punkte in katesischen Koordinaten muss bei Verwendung von geographischen Koordinaten eine gewisse Idealisierung getroffen werden. Je nach gewünschter Genauigkeit und verfügbarer Rechenkapazität gibt es hierfür verschiedene Modelle. Wir beschränken uns hierbei zunächst auf Modelle, welche von einer kugelförmigen Erdoberfläche ausgehen. Diese Annahme ist für kurze Distanzen allemal hinreichend, ignoriert aber den Fakt, dass die Erde eigentlich ein Rotationsellipsoid ist.  
+
+### Entfernungsmessung mittels Satz des Pythagoras
+
+Für kurze Distanzen in Äquatornähe verlaufen die Längen- und Breitengrade nahezu senkrecht (siehe Abb. 2).
+
+[[images/Bild_Entfernung_Pythagoras.png|Entfernungsmessung mittels Satz des Pythagoras]]
