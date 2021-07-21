@@ -32,5 +32,5 @@ Ganz nebenbei hilft uns dieses Projekt dabei, die Grundideen der Softwareentwick
 
 ***
 ### Quellen:   
-[1] - FAQ: Was ist OpenStreetMap?, Abgerufen 06. Juli 2021 von https://www.openstreetmap.de/faq.html#was_ist_osm
+[1] - FAQ: Was ist OpenStreetMap?, Abgerufen 06. Juli 2021 von https://www.openstreetmap.de/faq.html#was_ist_osm  
 [2] - DE:Elemente, Abgerufen 13. Juli 2021 von https://wiki.openstreetmap.org/wiki/DE:Elemente
