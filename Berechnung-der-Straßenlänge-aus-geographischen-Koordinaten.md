@@ -108,3 +108,37 @@ In der _distance_-Prozedur wird je nach gewählter Methode (Legende siehe Tabell
 | 1         | Einfache Berechnung mittels Satz des Pythagoras                      |
 | 2         | Erweitertes Berechnungsmodell mit variablem Abstand der Längengrade  |
 | 3         | Berechnung mittels Kugelkoordinaten                                  |
+
+Zum Testen der drei implementierten Methoden wurden mehrere Knoten erstellt und der Abstand zwischen diesen mit allen drei verfügbaren Methoden berechnet:
+
+```
+var Entfernung_kurz = new Entfernungsberechnung("kurze Strecke",Node_Metallkunde,Node_Lampadiusbau);     
+var Entfernung_mittel = new Entfernungsberechnung("mittlere Strecke", Node_TUBAF,Node_TUCH);
+var Entfernung_lang = new Entfernungsberechnung("lange Strecke", Node_TUBAF,Node_Oxford);
+
+Entfernungsberechnung[] Strecken = new Entfernungsberechnung[3]{Entfernung_kurz, Entfernung_mittel, Entfernung_lang};
+            
+foreach (Entfernungsberechnung Strecke in Strecken)
+{
+    Console.WriteLine($"{Strecke.name}: ");
+    for (uint model = 1; model<=3; model++)
+    {
+        Strecke.distance(model);    
+    }
+}
+```
+
+Dabei wurden für die Knoten **Node_TUBAF**, **Node_TUCH**, **Node_Metallkunde**, **Node_Lampadiusbau** und **Node_Oxford** folgende reale Koordinaten mittels OpenStreetMap bzw. Google Maps ermittelt:
+
+**Tabelle 3: Koordinaten der Testpunkte**
+
+| Name              | Erklärung                                    | lat        | lon        |
+|-------------------|----------------------------------------------|------------|------------|
+| Node_TUBAF        | Universitätshauptgebäude TU Freiberg         | 50.9181009 | 13.3409753 |
+| Node_TUCH         | Universitätshauptgebäude TU Chemnitz         | 50.8398942 | 12.9278649 |
+| Node_Metallkunde  | Haus Metallkunde (Universitätsgebäude TUBAF) | 50.9243187 | 13.3316376 |
+| Node_Lampadiusbau | Lampadiusbau (Universitätsgebäude TUBAF)     | 50.9247312 | 13.3302340 |
+| Node_Oxford       | Universität Oxford                           | 51.7589021 | -1.2536706 |
+
+Aus diesen Knoten wurden 3 Teststrecken zusammengesetzt und die Abstände zwischen jeweils 2 Knoten ermittelt. Zum Vergleich wurde jeweils auch die Strecke via Google Maps ausgemessen. Daraus ergeben sich
+
