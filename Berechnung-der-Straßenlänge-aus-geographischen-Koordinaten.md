@@ -63,7 +63,7 @@ Die erste Methode ist aufgrund der festen Werte für den Abstand zweier Längeng
 // Koordinaten (lat1,lon1) und (lat2,lon2) in km
 // Abstaende zwischen Längen- und Breitengraden:
 d_lat = 111
-d_lon = cos(lat2-lat1)
+d_lon = cos((lat1+lat2)/2)
 dx = d_lon * (lon2 - lon1)
 dy = d_lat * (lat2 - lat1) 
 laenge = sqrt(dx * dx + dy * dy)
