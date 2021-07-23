@@ -13,22 +13,24 @@ Nach der Download der Daten  werden wir auch nicht alles auf einmal ausgeben, so
 ## **Beispiel** 
  Für die Suche und Herunterladen der Daten findet man im Branch Tests.Hier möchte ich die geladenen Daten(Freiberg) nuten, um die Erste 5 knoten zu extraiehen:
 
+` await using var fileStream = File.OpenRead(path);  `
 
-`  await using var fileStream = File.OpenRead(path);
+`XmlOsmStreamSource source = new XmlOsmStreamSource(fileStream);`
 
-            // create source stream.
-   XmlOsmStreamSource source = new XmlOsmStreamSource(fileStream);
-   var anfangknoten =(from os in source
-                             where os.Type == OsmSharp.OsmGeoType.Node  
-                             select os).Take(5);
-   var anfang = anfangknoten.ToComplete();
-           
-    Node[] knoten = new Node[anfang.Count()];
+`var anfangsknoten =(from os in source`
 
-    for(int i = 0; i<anfang.Count();i++)
-    {
-         knoten[i] = (Node)anfang.ElementAt(i);
-     }
-            
-     
- `
+                    where os.Type == OsmSharp.OsmGeoType.Node  
+
+                    select os).Take(5);
+
+`var anfang = anfangsknoten.ToComplete();`                            
+         
+ `Node[] knoten = new Node[anfang.Count()];`
+
+`for(int i = 0; i<anfang.Count();i++)`
+
+`{
+       knoten[i] = (Node)anfang.ElementAt(i);
+ }`
+   
+   
