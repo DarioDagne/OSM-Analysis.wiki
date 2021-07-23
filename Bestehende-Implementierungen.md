@@ -6,6 +6,15 @@ Zur Umsetzung unseres kleinen OSM-Projekts werden wir auf einige bestehende Pake
 Mit OsmSharp kann man direkt mit OSM-Daten in.NET arbeiten. Weitere Informationen findet man unter:
 [OsmSharp](https://github.com/OsmSharp/core)
 
+## Nominatim 
+
+[Nominatim API](https://github.com/f1ana/Nominatim.API) [Documentation](https://nominatim.org/release-docs/develop/api/Overview/) bietet die Möglichkeit  für Foward-und-Reversegeocoding [Geocoding](https://en.wikipedia.org/wiki/Address_geocoding) aber liefert keine complete Datensätze.
+
+## Overpass API 
+
+[Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) kann man nutzen, um Datensatz herunterzuladen. 
+
+
 ## OsmApiClient
 
 OsmApiClient ermöglicht  die Nutzung von OSM API. Weitere Informationen findet man unter: 
