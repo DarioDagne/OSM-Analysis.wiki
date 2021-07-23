@@ -32,5 +32,5 @@ Die in der [Einführung](https://github.com/DarioDagne/OSM-Analysis/wiki/Einf%C3
 
 | Dario D.                                                                  | Dario J.                       |
 |---------------------------------------------------------------------------|--------------------------------|
-| Mathematische Umsetzung (Berechnung der Straßennetzlänge aus Knotenliste) | Datenfilterun                  |
+| Mathematische Umsetzung (Berechnung der Straßennetzlänge aus Knotenliste) | Datenfilterung                  |
 | Wiki                                                                      | Datengewinnung                 |
