@@ -5,10 +5,10 @@ Das folgende UML-Diagramm soll dazu dienen, einen Überblick über den Ablauf un
 
 
 ## **Datengewinnung** 
-Die OSM-Database verfügt über eine größere Menge  an Daten und unser Ziel  ist nicht alle Daten zu analysieren sondern  nur eine teil davon, denn ist hier klar, dass wir irgendwie die Daten filtern müssen, bevor wir dieser herunterladen. Für die Erste Filterung werden wir die Nominatim nutzen, also gibt uns die Möglichkeit  die name der Stadt oder Postleitzahl  als Suchbegriff  einzugeben und als Ergebnis  liefert uns  Daten wie Latitude/Longitude, Alternative Name, Box(Begrenzung des gesuchtes Elements )  etc. Wobei hier Die Box uns interessiert, denn wir brauchen dieser im Overpass  API für die Download.
+Die OSM-Database verfügt über eine größere Menge  an Daten und unser Ziel  ist nicht alle Daten zu analysieren sondern  nur eine teil davon, denn ist hier klar, dass wir irgendwie die Daten filtern müssen, bevor wir dieser herunterladen. Für die Erste Filterung werden wir die Nominatim nutzen, also gibt uns die Möglichkeit  die Name der Stadt oder Postleitzahl  als Suchbegriff  einzugeben und als Ergebnis  liefert uns  Daten wie Latitude/Longitude, Alternative Name, Box(Begrenzung des gesuchtes Elements )  etc. Wobei hier Die Box uns interessiert, denn wir brauchen dieser im Overpass  API für die Download.
 
 ## **Datenfilterung** 
-Nach der Download der Daten  werden wir auch nicht alles auf einmal ausgeben, sonder nur bestimmte  Infomationen, die für uns an der stelle interessieren. Für diese Filterung werden wir der OsmSharp benutzen.
+Nach der Download der Daten  werden wir auch nicht alles auf einmal ausgeben, sondern nur bestimmte Infomationen, die für uns an der stelle interessieren. Für diese Filterung werden wir OsmSharp benutzen.
 
 ## **Beispiel** 
  Für die Suche und Herunterladen der Daten findet man im Branch Tests.Hier möchte ich die geladenen Daten(Freiberg) nuten, um die Erste 5 knoten zu extraiehen:
