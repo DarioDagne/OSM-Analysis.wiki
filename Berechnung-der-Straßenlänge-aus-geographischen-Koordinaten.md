@@ -158,3 +158,9 @@ Für die Berechnung der Strecke einer Straße wurde eine eigenständige Klasse *
 
 ![Activity-Diagram _CalculateNetLength_](http://www.plantuml.com/plantuml/png/ZP7FIZCn5CNtynI7MNsVCe8BmOsb2q4AsYvSk2XTfCbD9vAvaUG6xLlv33wPcKmLgmZ2CEJFEUTtk9adKL7ou9j_9__HTJEqopniAQxiWzedN859pcw9TzAtpNZFz29uLljcOU5Lgcj4Khed0-c9HzLwJsaJINBaCG2-1bH_uJJa4zNDciEcrI6pW2iMmOA3eGJ7q3b6uagOs6s5Z_TjuoPytVtWenRuh7h4mmq9bgDhSPrWGvmY68hDONbwNjN57fMUn5tOFfAMOeXXmEh-hhFEqzH2dEHYc-7ouktrMmTG4ZSeeSCCa9FZ7Qf06VDnAg5yeloNQHsr_YqdFVKKdIv67K8qZeiY_IcSZRE7__6xpijX7lmx)  
 **Abb. 4: Aktivitätsdiagramm _CalculateNetLength_-Methode**
+
+Für die Klasse **CalculateDistance** ergibt sich das folgende UML-Diagramm:
+
+![UML-Diagramm Klasse CalculateDistance](http://www.plantuml.com/plantuml/png/VP31IiGm48RlUOeSMzI37ikoB6nL15d52WeYCfiCRM2IB9d9eOZlRcefUYYUaidtpJz3TYoG97jIXe1Pxu5C9X1iNI71uATI5zf-44YZRSn7GhtPc1XOjjj2CDa4rcLUeGMts3_79x0LX9vmSUhbKenRb4EqU9EYdywxjkAOaodkgwS7zfqa1D_zl9thMMaqnT3NpLHE6TSipl_P-N6K0VgOWAl9k9p5kVjgBfOLrjgxqu396Q1zZCcwKD0SfFzFEllzlGFAFOPUXYgWDFe5nhVtLN6PMTLAVIark385_Kb6xT4VCR7QOR3PqpS0)  
+**Abb. 5: UML-Diagramm _CalculateDistance_-Klasse.**
+
