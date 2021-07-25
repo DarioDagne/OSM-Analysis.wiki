@@ -6,12 +6,11 @@ Die in der [Einführung](https://github.com/DarioDagne/OSM-Analysis/wiki/Einf%C3
 - [ ] Extrahieren von Straßen aus gegebenen _OSM_-Daten  
     - [x] Herunterladen von _OSM_-Daten (unter Verwendung von Nominatim bzw OsmSharp)
     - [ ] Filtern der Daten (nur Straßen einlesen)
-    - [ ] Abspeichern der Knoten einer Straße in einen Array
-- [ ] Berechnung der Länge eines Straßennetzes  
+- [x] Berechnung der Länge eines Straßennetzes  
     - [x] Test möglicher Berechnungsmodelle zur Bestimmung des Abstands zweier Koordinaten
     - [x] Berechnung der Länge eines Polygonzugs (Testknoten)
-    - [ ] Nutzung extrahierter _OSM_-Daten zur Berechnung der Länge einer Straße
-    - [ ] Schleife über alle Straßen eines gewählten Bereichs
+    - [x] Nutzung extrahierter _OSM_-Daten zur Berechnung der Länge einer Straße
+    - [x] Schleife über alle Straßen eines gewählten Bereichs
 
 **Stufe 2 (optional):**
 - [ ] Erweiterte Filterung der Daten
