@@ -19,6 +19,14 @@ Darüber hinaus planen wir eine grafische Darstellung des analysierten Straßenn
 
 Zum Arbeiten mit OSM-Daten ist ein Verständnis für deren Grundlagen notwendig. Hier besteht die erste Aufgabe darin, den Aufbau von OSM-Dateien zu verstehen und zu dokumentieren. Danach werden die einzelnen Funktionalitäten gemäß des [Stufenplans](https://github.com/DarioDagne/OSM-Analysis/wiki/Zeitplanung-&-Aufgabenteilung) umgesetzt.
 
+Thematisch müssen dabei folgende Probleme gelöst werden:
+* Herunterladen eines OSM-Datensatzes
+* Filtern der Daten nach gewünschten Informationen
+* Berechnung der Länge einer Straße anhand einer Liste geografischer Koordinaten
+
+Die einzelnen Punkte sind in diesem Wiki ausführlich erklärt und mit der nötigen Theorie hinterlegt worden. 
+Nähere Informationen zur [Datenfilterung und -gewinnung](https://github.com/DarioDagne/OSM-Analysis/wiki/Datenfilterung-und-Datengewinnung) und zur [Berechnung der Straßenlänge](https://github.com/DarioDagne/OSM-Analysis/wiki/Berechnung-der-Stra%C3%9Fenl%C3%A4nge-aus-geographischen-Koordinaten) können in den jeweiligen Unterseiten gefunden werden.
+
 ## Und wozu das Ganze ?
 
 Aus reinem Interesse an dem Ergebnis.   
