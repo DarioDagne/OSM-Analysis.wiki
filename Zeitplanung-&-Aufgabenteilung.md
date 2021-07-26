@@ -11,6 +11,7 @@ Die in der [Einführung](https://github.com/DarioDagne/OSM-Analysis/wiki/Einf%C3
     - [x] Berechnung der Länge eines Polygonzugs (Testknoten)
     - [x] Nutzung extrahierter _OSM_-Daten zur Berechnung der Länge einer Straße
     - [x] Schleife über alle Straßen eines gewählten Bereichs
+- [x] Daten aus Stadt extrahieren (PLZ, Einwohner, Bundesland)
 
 **Stufe 2 (optional):**
 - [ ] Erweiterte Filterung der Daten
