@@ -165,3 +165,27 @@ Für die Klasse **CalculateDistance** ergibt sich das folgende UML-Diagramm:
 ![UML-Diagramm Klasse CalculateDistance](http://www.plantuml.com/plantuml/png/VP31IWCn48RlUOeSjwW7FPPI2bsLWXHHmKDPPBePiu59KZApXqLyTwSkgnuMBo6JxvkPy6zOe4WVoRG4p7OBrFO4WdLGabhyCERAkZS2MLgN-oEXNQtQd5ZMQoLON04NUfwXYclqB_a9N0N94qxEOhgeSO-opmxvhkIugxaw5xjwQIadVsZKF3yS6ZLlMKByyxF7GJhmkS3OT3sgbz_dpLZyB9ffVpvrM48BjCsvk90KZOFi_vCkVZFQepnWyj9L2JMULnWEpQmuxQpU0s62g4cmb93ymfXFOxgWMp6UPB0Hun4BcmqcrqVw0W00)  
 **Abb. 5: UML-Diagramm _CalculateDistance_-Klasse.**
 
+Diese Klasse wurde wie [hier](https://github.com/DarioDagne/OSM-Analysis/wiki/Datenfilterung-und-Datengewinnung) dargestellt in das bestehende UML-Diagramm eingegliedert. Dabei ermöglicht die Vererbung von der **LoadData**-Klasse eine Nutzung der dort implementierten _Source()_, welche eine datentypunabhängige Nutzung von _Osm-Dateien_ ermöglicht.
+
+### Beispiel
+
+Folgendes Beispiel zeigt die Berechnung der Länge der Lessingstraße in Freiberg unter Verwendung heruntergeladener _OSM_-Daten:
+
+```
+/* Dieses Beispiel setzt eine Datei 'freiberg.xml' voraus. 
+Zudem wurde hier bereits ein Objekt der Klasse 'filtered City' angelegt.
+Diese kann unter Verwendung der Klasse OsmDataSearch heruntergeladen werden.
+*/
+
+string filename = @"freiberg.xml";
+string strasse = "Lessingstraße";
+double length = 0.0;
+
+var Calc = new CalculateDistance(filename);                               // Anlegen einer neuen Klasseninstanz
+length = Calc.CalculateNetLength(filteredCity.GetspecificWay(strasse));   // Abrufen des Datensatzes für die gewählte Straße + Berechnung der Länge
+Console.WriteLine($"Länge = {length} km");                                // Ausgabe  
+
+// Ausgabe: 'Länge = 1,124 km'
+```
+
+Das Ergebnis aus diesem Beispiel wurde anhand einer Messung auf Google Maps ([Screenshot](https://github.com/DarioDagne/OSM-Analysis/blob/main/images/Bild_Laenge_Lessingstra%C3%9Fe.PNG)) verifiziert.
