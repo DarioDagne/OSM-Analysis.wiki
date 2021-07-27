@@ -162,6 +162,6 @@ Für die Berechnung der Strecke einer Straße wurde eine eigenständige Klasse *
 
 Für die Klasse **CalculateDistance** ergibt sich das folgende UML-Diagramm:
 
-![UML-Diagramm Klasse CalculateDistance](http://www.plantuml.com/plantuml/png/VP31IiGm48RlUOeSMzI37ikoB6nL15d52WeYCfiCRM2IB9d9eOZlRcefUYYUaidtpJz3TYoG97jIXe1Pxu5C9X1iNI71uATI5zf-44YZRSn7GhtPc1XOjjj2CDa4rcLUeGMts3_79x0LX9vmSUhbKenRb4EqU9EYdywxjkAOaodkgwS7zfqa1D_zl9thMMaqnT3NpLHE6TSipl_P-N6K0VgOWAl9k9p5kVjgBfOLrjgxqu396Q1zZCcwKD0SfFzFEllzlGFAFOPUXYgWDFe5nhVtLN6PMTLAVIark385_Kb6xT4VCR7QOR3PqpS0)  
+![UML-Diagramm Klasse CalculateDistance](http://www.plantuml.com/plantuml/png/VP31IWCn48RlUOeSjwW7FPPI2bsLWXHHmKDPPBePiu59KZApXqLyTwSkgnuMBo6JxvkPy6zOe4WVoRG4p7OBrFO4WdLGabhyCERAkZS2MLgN-oEXNQtQd5ZMQoLON04NUfwXYclqB_a9N0N94qxEOhgeSO-opmxvhkIugxaw5xjwQIadVsZKF3yS6ZLlMKByyxF7GJhmkS3OT3sgbz_dpLZyB9ffVpvrM48BjCsvk90KZOFi_vCkVZFQepnWyj9L2JMULnWEpQmuxQpU0s62g4cmb93ymfXFOxgWMp6UPB0Hun4BcmqcrqVw0W00)  
 **Abb. 5: UML-Diagramm _CalculateDistance_-Klasse.**
 
