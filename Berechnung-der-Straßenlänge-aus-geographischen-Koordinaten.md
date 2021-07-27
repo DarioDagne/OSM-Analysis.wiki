@@ -1,7 +1,8 @@
 ## Geographische Koordinaten
 
 Die _OSM_-Daten basieren auf einem geografischen Koordinatensystem, welches Angaben über die _geographische Breite_ (Latitude) und die _geographische Länge_ (Longitude) beinhaltet.  
-Die geografischen Koordinaten sind mathematisch gesehen Kugelkoordinaten, mit denen sich die Lage eines Punktes auf der Erdoberfläche beschreiben lässt [3]. Dabei wird die _geographische Breite_ vom Äquator aus nach Norden (0° am Äquator, 90° am Nordpol) bzw. nach Süden (0° am Äquator, 90° am Südpol) und die _geographische Länge_ vom willkürlich festgelegten _Nullmeridian_ (welcher durch die Londoner Sternwarte _Greenwich_ definiert wird) jeweils von 0° bis 180° nach Osten bzw. Westen. 
+Die geografischen Koordinaten sind mathematisch gesehen Kugelkoordinaten, mit denen sich die Lage eines Punktes auf der Erdoberfläche beschreiben lässt [3].   
+Dabei wird die _geographische Breite_ vom Äquator aus nach Norden (0° am Äquator, 90° am Nordpol) bzw. nach Süden (0° am Äquator, 90° am Südpol) und die _geographische Länge_ vom willkürlich festgelegten _Nullmeridian_ (welcher durch die Londoner Sternwarte _Greenwich_ definiert wird) jeweils von 0° bis 180° nach Osten bzw. Westen. 
   
 ![Darstellung geographischer Koordinaten](https://www.kompf.de/gps/images/sphere1.png)  
 **Abb. 1: Definition eines Punktes auf der Erdoberfläche durch geographische Länge und Breite [4]**
@@ -34,7 +35,7 @@ Anders als bei der algebraischen Berechnung vom Abstand zweier Punkte in katesis
 
 ### Entfernungsmessung mittels Satz des Pythagoras 
 
-Für kurze Distanzen in Äquatornähe verlaufen die Längen- und Breitengrade nahezu senkrecht (siehe Abb. 2).
+Für kurze Distanzen in Äquatornähe verlaufen die Längen- und Breitengrade nahezu senkrecht (siehe Abb. 2). Dies ermöglicht eine Projektion der Erdoberfläche auf eine Ebene und die Verwendung eines kartesischen Koordinatensystems für algebraische Berechnungen.
 
 ![Berechnung von Längen mittels Pythagoras](https://github.com/DarioDagne/OSM-Analysis/blob/main/images/Bild_Entfernung_Pythagoras.PNG)  
 **Abb. 2: Einfache Berechnung von Entfernungen mittels Satz des Pythagoras**  
@@ -45,7 +46,7 @@ Zur Nutzung dieser einfachen Berechnung wird von einem konstanten Abstand der L�
 * Abstand zweier Längengrade (1° Unterschied): 71,5 km
 
 Laut [6] ist die Annahme eines konstanten Abstandes der Breitengrade voneiander dabei nahezu korrekt, diese schwanken lediglich durch die (hier ignorierte) Erdabplattung an den Polen, sodass der Abstand zwischen 2 Breitengraden am Äquator mit 110,574 km pro Grad etwas geringer ist als an den Polen (111,694 km pro Grad) [6].  
-Die Längengrade dagegen haben naturgemäß keinen konstanten Abstand. Am Äquator beträgt dieser ca. 111,319 km, dieser Abstand schrumpft jedoch bis zu den Polen, an welchen die Längengrade einander schneiden, hier beträgt der Abstand 0 km. Für Deutschland kann gemittelt von den oben angegebenen 71,5 km ausgegangen werden. Hier wird jedoch auch die Grenze dieser einfachen Methode deutlich. Bei größeren Distanzen ist die Implizierte Rechtwinklichkeit zwischen den Längen- und Breitengraden sowie der konstante Abstand der Längengrade schlichtweg nicht mehr gegeben, sodass die berechnete Strecke verfälscht wird. Außerdem setzt die Berechnung die Kentniss einer Abschätzung für den Abstand zweier Längengrade im untersuchten Bereich voraus.  
+Die Längengrade dagegen haben naturgemäß keinen konstanten Abstand. Am Äquator beträgt dieser ca. 111,319 km, dieser Abstand schrumpft jedoch bis zu den Polen, an welchen die Längengrade einander schneiden, hier beträgt der Abstand 0 km. Für Deutschland kann gemittelt von den oben angegebenen 71,5 km ausgegangen werden. Hier wird jedoch auch die Grenze dieser einfachen Methode deutlich. Bei größeren Distanzen ist die Implizierte Rechtwinklichkeit zwischen den Längen- und Breitengraden sowie der konstante Abstand der Längengrade schlichtweg nicht mehr gegeben, sodass die berechnete Strecke verfälscht wird. Außerdem setzt die Berechnung die Kenntniss einer Abschätzung für den Abstand zweier Längengrade im untersuchten Bereich voraus.  
 
 Soll die Entfernung zweier Punkte wie in Abb. 2 gezeigt berechnet werden, so liefert diese vereinfachte Methiode dafür den Ansatz
 ```
@@ -69,11 +70,11 @@ dy = d_lat * (lat2 - lat1)
 laenge = sqrt(dx * dx + dy * dy)
 ```
 
-Dieser Ansatz versagt nachwievor bei großen Entfernungen, hat aber eine höhere Genauigkeit und übernimmt die Berechnung der zuvor konstanten Längenkreis-Abstände.
+Dieser Ansatz versagt nachwievor bei großen Entfernungen und Punkten nahe den Polen, hat aber eine höhere Genauigkeit und übernimmt die Berechnung der zuvor konstanten Längenkreis-Abstände.
 
 ### Entfernungsmessung mittels Kugelkoordinaten
 
-Die beiden zuvor vorgestellten Ansätze gehen beide von einem rechtwinkligen Gitternetz aus. Diese Annahme ist auf einem größeren maßstab (z.B. einer Europakarte) jedoch nicht mehr haltbar, wie aus Abb. 3 hervorgeht.
+Die beiden zuvor vorgestellten Ansätze gehen beide von einem rechtwinkligen Gitternetz aus. Diese Annahme ist auf einem größeren Maßstab (z.B. einer Europakarte) jedoch nicht mehr haltbar, wie aus Abb. 3 hervorgeht.
 
 ![Nicht-Rechtwinkliges Gitternetz (Europakarte)](https://www.kompf.de/gps/images/europe.png)  
 **Abb. 3: Fehlende Rechtwinkligkeit des Gitternetzes am Beispiel einer Europakarte [4]**
@@ -95,7 +96,7 @@ Dabei steht der konstante Wert 6378.388 für den Erdradius in km.
 
 Ziel unserer eigenen Implementierung ist eine individuelle Berechnung von Straßenlängen anhand der gegebenen Knoten-Koordinaten. Zwar existiert in _OSM_ ein _distance_-key, dieser kann allerdings aufgrund verzweigter Straßen nur sehr selten für unsere Anwendung eingesetzt werden. Die Nutzung einer _bounding box_ zur Eingrenzung des untersuchten Bereichs führt zudem zu dem Problem, dass Straßen, welche einzelne Städte verbinden aufgetrennt werden. Insbesondere Autobahnen und Bundesstraßen sollten nicht vollständig ins Straßennetz einer Stadt zählen, wenn sie diese durchqueren. 
 
-In der finalen Implementierung sollen Daten, welche durch OsmSharp und OsmApiClient geliefert werden (siehe parallele Arbeit von Herrn Jonaca) als Ausgangspunkt für diese Berechnungen dienen. Für erste Tests wird jedoch eine eigene _node_-Klasse erstellt, welche lediglich die Längen-und breitengrade eines Punktes sowie eine optionale Beschreibung beinhaltet.
+In der finalen Implementierung sollen Daten, welche durch _Nominatim _und _Overpass _geliefert werden (siehe parallele Arbeit von Herrn Jonaca) als Ausgangspunkt für diese Berechnungen dienen. Für erste Tests wird jedoch eine eigene _node_-Klasse erstellt, welche lediglich die Längen-und Breitengrade eines Punktes sowie eine optionale Beschreibung beinhaltet.
 
 ![UML-Diagramm Entfernungsmessung](http://www.plantuml.com/plantuml/png/ZL71IWCn4BtdA-QuIxi7FSPI2kfD-WkoJSRTG38fcOaWuhyxaQr5MS5JPkQzbtbvER2CHMgAniMH6IXxV3S3FBVYFbSIB1QK9C513IHc0nwvXBE4J0qfWIROxM12kGD6WVrUEN4K2pxNKyGLCDEVODlRFI2xNoksyAGUf7gyI7MIQVenwXVzlwWVovCVILwmKAM9JrZGpQtypk36GZikxUtIRjPbtV4gsSBnAkXRRa5p98TTGfcpjrzvzXPUS_3gfj5W6DOlDdDG5DDPtY1XKe3D0Sdhptq2)
 
@@ -154,9 +155,9 @@ Aus der obigen Tabelle geht hervor, dass alle 3 Rechenmodelle gute Ergebnisse li
 
 ## Umsetzung in C#
 
-Für die Berechnung der Strecke einer Straße wurde eine eigenständige Klasse **CalculateDistance** angelegt. In dieser wurden zwei der oben aufgeführten Methoden zur Berechnung des Abstands zweier geographischer Koordinaten als _EstimateDistancePythagoras_ und _EstimateDistanceSphericalCoordinates_ umgesetzt. Diese beiden Methoden wurden lokal gesetzt. Von außen ist über eine Instant der erstellten Klasse nur die Methode _CalculateNetLength_ ansprechbar, welche eine Schleife über alle _ways_ eines Straßennetzes ausführt und entscheidet, welche der beiden Berechnungsgrundlagen für die jeweilige Auswertung eingesetzt werden soll. Der Aufbau dieser Methode ist im nachfolgenden [Ablaufplan](http://www.plantuml.com/plantuml/png/ZP7FIZCn5CNtynI7MNsVCe8BmOsb2q4AsYvSk2XTfCbD9vAvaUG6xLlv33wPcKmLgmZ2CEJFEUTtk9adKL7ou9j_9__HTJEqopniAQxiWzedN859pcw9TzAtpNZFz29uLljcOU5Lgcj4Khed0-c9HzLwJsaJINBaCG2-1bH_uJJa4zNDciEcrI6pW2iMmOA3eGJ7q3b6uagOs6s5Z_TjuoPytVtWenRuh7h4mmq9bgDhSPrWGvmY68hDONbwNjN57fMUn5tOFfAMOeXXmEh-hhFEqzH2dEHYc-7ouktrMmTG4ZSeeSCCa9FZ7Qf06VDnAg5yeloNQHsr_YqdFVKKdIv67K8qZeiY_IcSZRE7__6xpijX7lmx)(Abb. 4) umrissen.  
+Für die Berechnung der Strecke einer Straße wurde eine eigenständige Klasse **CalculateDistance** angelegt. In dieser wurden zwei der oben aufgeführten Methoden zur Berechnung des Abstands zweier geographischer Koordinaten als _EstimateDistancePythagoras_ und _EstimateDistanceSphericalCoordinates_ umgesetzt. Diese beiden Methoden wurden lokal gesetzt. Von außen ist über eine Instant der erstellten Klasse nur die Methode _CalculateNetLength_ ansprechbar, welche eine Schleife über alle _ways_ eines Straßennetzes ausführt und entscheidet, welche der beiden Berechnungsgrundlagen für die jeweilige Auswertung eingesetzt werden soll. Hierbei ist der Abstand zu den Polen ausschlaggebend für die Entscheidung, ob mit Kugelkoordinaten gerechnet wird oder nicht. Der Aufbau dieser Methode ist im nachfolgenden [Ablaufplan](http://www.plantuml.com/plantuml/png/ZP7FIZCn5CNtynI7MNsVCe8BmOsb2q4AsYvSk2XTfCbD9vAvaUG6xLlv33wPcKmLgmZ2CEJFEUTtk9adKL7ou9j_9__HTJEqopniAQxiWzedN859pcw9TzAtpNZFz29uLljcOU5Lgcj4Khed0-c9HzLwJsaJINBaCG2-1bH_uJJa4zNDciEcrI6pW2iMmOA3eGJ7q3b6uagOs6s5Z_TjuoPytVtWenRuh7h4mmq9bgDhSPrWGvmY68hDONbwNjN57fMUn5tOFfAMOeXXmEh-hhFEqzH2dEHYc-7ouktrMmTG4ZSeeSCCa9FZ7Qf06VDnAg5yeloNQHsr_YqdFVKKdIv67K8qZeiY_IcSZRE7__6xpijX7lmx)(Abb. 4) umrissen.  
 
-![Activity-Diagram _CalculateNetLength_](http://www.plantuml.com/plantuml/png/ZP7FIZCn5CNtynI7MNsVCe8BmOsb2q4AsYvSk2XTfCbD9vAvaUG6xLlv33wPcKmLgmZ2CEJFEUTtk9adKL7ou9j_9__HTJEqopniAQxiWzedN859pcw9TzAtpNZFz29uLljcOU5Lgcj4Khed0-c9HzLwJsaJINBaCG2-1bH_uJJa4zNDciEcrI6pW2iMmOA3eGJ7q3b6uagOs6s5Z_TjuoPytVtWenRuh7h4mmq9bgDhSPrWGvmY68hDONbwNjN57fMUn5tOFfAMOeXXmEh-hhFEqzH2dEHYc-7ouktrMmTG4ZSeeSCCa9FZ7Qf06VDnAg5yeloNQHsr_YqdFVKKdIv67K8qZeiY_IcSZRE7__6xpijX7lmx)  
+![Activity-Diagram _CalculateNetLength_](http://www.plantuml.com/plantuml/png/ZPB1IiD048RlUOeX9nNYJV1YwK6GWhQ21m-bX-bcqgniPiliB9gtyXbyCZUxBLf544B8PBxvv_-NdGT5qJYuwkpY79fc1lKo3bkILVUCOu0RODBBU-ATzdKrzPdU55vnh1OTE0pv6uJGzDI2ziGJjHufR8Gq2ay2uB90dazxAdA1Sh5clu6x12nzIx2u3T1v0Kv5oFsqIz2KTkEtBsGq8U87M3qzD9rrHQOsFh82P-VWkw80bi544U9iiYue9ytShokR4vJgLmJ86RxYddeksSha7grClWyfmQ0pqQ5QpsM5Mes9cy7rrSVxpmKKr0weT9oEmV8E7aVjSUS50sGMs_O8g4-Feljsi2Vc_f8C-vx4cZHel9VMSYB2lyIvjTtXVNe5vkbd7Dmd)  
 **Abb. 4: Aktivitätsdiagramm _CalculateNetLength_-Methode**
 
 Für die Klasse **CalculateDistance** ergibt sich das folgende UML-Diagramm:
